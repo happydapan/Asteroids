@@ -1,9 +1,10 @@
 import pygame
 from constants import *
-from logger import log_state
+from logger import log_state, log_event
 from player import *
 from asteroid import *
 from asteroidfield import *
+import sys
 
 VERSION = pygame.version.ver
 
@@ -56,6 +57,13 @@ def main():
         for draw in drawable:
             draw.draw(screen)
         updatable.update(dt)
+
+        for ast in asteroids:
+            if ast.collides_with(player):
+                log_event("player_hit")
+                print("Game over!")
+                sys.exit()
+
 
         pygame.display.flip()
         delta = FPS_clock.tick(60)
