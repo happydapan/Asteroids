@@ -2,6 +2,8 @@ import pygame
 from constants import *
 from logger import log_state
 from player import *
+from asteroid import *
+from asteroidfield import *
 
 VERSION = pygame.version.ver
 
@@ -22,8 +24,12 @@ def main():
 # ---the groupies!! before the player object instance is created?
     updatable = pygame.sprite.Group()
     drawable = pygame.sprite.Group()
+    asteroids = pygame.sprite.Group()
+
 
     Player.containers = (updatable, drawable)
+    Asteroid.containers = (asteroids, updatable, drawable)
+    AsteroidField.containers = (updatable)
 
 
 
@@ -32,6 +38,8 @@ def main():
     y= SCREEN_HEIGHT/2
     player = Player(x, y)
 
+# create Asteroid field object?
+    field= AsteroidField()
 
 
 
