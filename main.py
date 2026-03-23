@@ -4,6 +4,7 @@ from logger import log_state, log_event
 from player import *
 from asteroid import *
 from asteroidfield import *
+from shot import *
 import sys
 
 VERSION = pygame.version.ver
@@ -26,14 +27,13 @@ def main():
     updatable = pygame.sprite.Group()
     drawable = pygame.sprite.Group()
     asteroids = pygame.sprite.Group()
-
+    shots = pygame.sprite.Group()
 
     Player.containers = (updatable, drawable)
     Asteroid.containers = (asteroids, updatable, drawable)
     AsteroidField.containers = (updatable)
-
-
-
+    Shot.containers = (shots, drawable, updatable)
+   
 # initiate object player???
     x= SCREEN_WIDTH/2
     y= SCREEN_HEIGHT/2
@@ -41,9 +41,6 @@ def main():
 
 # create Asteroid field object?
     field= AsteroidField()
-
-
-
 
 #infinite loop:  
     GAME = "ON"
@@ -63,6 +60,13 @@ def main():
                 log_event("player_hit")
                 print("Game over!")
                 sys.exit()
+
+        for ast in asteroids:
+            for shot in shots:
+                if ast.collides_with(shot):
+                    log_event("asteroid_shot")
+                    ast.split()
+                    shot.kill()
 
 
         pygame.display.flip()
