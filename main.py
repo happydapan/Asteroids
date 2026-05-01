@@ -10,7 +10,7 @@ import sys
 VERSION = pygame.version.ver
 
 def main():
-    #whatever had to be typed at first
+# whatever had to be typed at first
     print(f"Starting Asteroids with pygame version: {VERSION}")
     print(f"Screen width: {SCREEN_WIDTH}\nScreen height: {SCREEN_HEIGHT}")
 
@@ -49,7 +49,7 @@ def main():
         for event in pygame.event.get():
             if event.type == pygame.QUIT:    #will make X button work
                 return
-        screen.fill("black")
+        screen.fill("light blue")
          
         for draw in drawable:
             draw.draw(screen)
@@ -68,25 +68,12 @@ def main():
                     ast.split()
                     shot.kill()
 
-
         pygame.display.flip()
         delta = FPS_clock.tick(60)
         dt = delta/1000
         
-        
-            
-            
-
-            
-
-
         if GAME == "OFF":
             break
-
-
-
-
-
 
 if __name__ == "__main__":
     main()

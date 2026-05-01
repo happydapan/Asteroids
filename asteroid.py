@@ -11,7 +11,7 @@ class Asteroid(CircleShape):
 
     #overriding method draw from circleshape
     def draw(self, screen):
-        pygame.draw.circle(screen, "white", self.position, self.radius, LINE_WIDTH)
+        pygame.draw.circle(screen, "black", self.position, self.radius, LINE_WIDTH)
 
     #update method overriding
     def update(self, dt):
